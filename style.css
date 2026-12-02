@@ -432,6 +432,129 @@ body {
   to { transform: translate(var(--drift), 110vh) rotate(540deg); opacity: 0.2; }
 }
 
+
+/* ---------- memory lane ---------- */
+.together-count {
+  font-family: "Caveat", cursive; font-size: 1.6rem !important;
+  color: var(--pink-deep); margin-top: 0.8rem !important;
+}
+.together-count b { font-size: 2.2rem; }
+
+.lane { position: relative; max-width: 1000px; margin: 0 auto; padding: 1rem 0 1rem; }
+.lane-track {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 4px; margin-left: -2px; border-radius: 4px;
+  background: repeating-linear-gradient(180deg, rgba(231, 84, 128, 0.3) 0 12px, transparent 12px 22px);
+}
+.lane-fill {
+  width: 100%; height: 0; border-radius: 4px;
+  background: linear-gradient(180deg, var(--pink), var(--pink-deep));
+  box-shadow: 0 0 14px rgba(231, 84, 128, 0.6);
+  transition: height 0.15s linear;
+}
+
+.stop {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: center;
+  margin-bottom: 6rem;
+  opacity: 0; transform: translateY(50px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.stop.visible { opacity: 1; transform: none; }
+.stop-photos { justify-self: end; display: flex; align-items: flex-start; }
+.stop-card { justify-self: start; }
+.stop.flip .stop-photos { order: 2; justify-self: start; }
+.stop.flip .stop-card { order: 1; justify-self: end; text-align: right; }
+
+.stop-pin {
+  position: absolute; left: 50%; top: 50%;
+  width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  border-radius: 50%; background: #fff; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 0 0 6px rgba(255, 143, 171, 0.35), 0 6px 14px rgba(0, 0, 0, 0.15);
+  transform: scale(0);
+}
+.stop.visible .stop-pin { animation: pinPop 0.6s 0.35s cubic-bezier(.2, 1.6, .4, 1) forwards; }
+@keyframes pinPop { to { transform: scale(1); } }
+
+.mem-photo {
+  position: relative;
+  background: #fff;
+  padding: 12px 12px 16px;
+  width: 300px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  cursor: zoom-in;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.mem-photo img { width: 100%; height: auto; max-height: 420px; object-fit: cover; display: block; }
+.mem-photo figcaption {
+  font-family: "Caveat", cursive; font-size: 1.3rem;
+  text-align: center; margin-top: 0.5rem;
+}
+.mem-photo::before { /* tape */
+  content: ""; position: absolute; top: -12px; left: 50%;
+  width: 90px; height: 24px; margin-left: -45px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px dashed rgba(0, 0, 0, 0.08);
+  transform: rotate(-4deg); z-index: 1;
+}
+.mem-photo:nth-child(1) { transform: rotate(-3deg); }
+.mem-photo:nth-child(2) { transform: rotate(4deg); margin-left: -110px; margin-top: 70px; width: 230px; }
+.mem-photo:nth-child(3) { transform: rotate(-2deg); margin-left: -90px; margin-top: 20px; width: 200px; }
+.mem-photo:hover { transform: rotate(0) scale(1.05); z-index: 3; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
+
+.stop-card {
+  max-width: 400px;
+  background: var(--cream);
+  background-image: radial-gradient(#f5d9df 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: 14px;
+  padding: 1.8rem 1.8rem 1.6rem;
+  box-shadow: 0 14px 34px rgba(120, 40, 80, 0.15);
+}
+.stop-date {
+  display: inline-block;
+  font-family: "Caveat", cursive; font-size: 1.35rem; font-weight: 700;
+  color: #fff; background: var(--pink-deep);
+  padding: 0.1rem 0.9rem; border-radius: 999px;
+  margin-bottom: 0.7rem;
+}
+.stop-card h2 {
+  font-family: "Playfair Display", serif; font-size: 1.7rem; line-height: 1.2;
+  color: var(--pink-deep); margin-bottom: 0.6rem;
+}
+.stop-card p { line-height: 1.7; font-size: 1.05rem; }
+
+/* the last stop */
+.stop.final { display: block; text-align: center; margin-bottom: 1rem; padding-top: 1rem; }
+.stop.final .stop-pin { position: relative; left: auto; top: auto; margin: 0 auto 1.4rem; width: 64px; height: 64px; font-size: 2rem; }
+.stop.final .stop-card { max-width: 520px; margin: 0 auto; text-align: center; }
+.stop.final h2 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 2.8rem; color: #8a3b55; }
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(45, 12, 28, 0.85);
+  backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s;
+  cursor: zoom-out;
+  padding: 1rem;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox figure {
+  background: #fff; padding: 14px 14px 18px;
+  transform: scale(0.85) rotate(-2deg);
+  transition: transform 0.45s cubic-bezier(.2, 1.4, .4, 1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+.lightbox.open figure { transform: none; }
+.lightbox img { display: block; max-width: 88vw; max-height: 78vh; }
+.lightbox figcaption { font-family: "Caveat", cursive; font-size: 1.6rem; text-align: center; margin-top: 0.6rem; }
+
 /* ---------- mobile ---------- */
 @media (max-width: 720px) {
   .spread, .spread.reverse { flex-direction: column; gap: 1.8rem; }
@@ -440,5 +563,16 @@ body {
   .letter-paper { padding: 2.4rem 1.5rem 2rem; font-size: 1.25rem; }
   .greeting { font-size: 2.2rem; }
   .pin-boxes input { width: 40px; height: 50px; }
+
+  .lane-track { left: 22px; }
+  .stop, .stop.flip { grid-template-columns: 1fr; gap: 1.8rem; padding-left: 56px; margin-bottom: 4rem; }
+  .stop .stop-photos, .stop.flip .stop-photos { order: 1; justify-self: start; }
+  .stop .stop-card, .stop.flip .stop-card { order: 2; justify-self: start; text-align: left; }
+  .stop-pin { left: 22px; top: 0; margin-top: 0; }
+  .mem-photo { width: 230px; }
+  .mem-photo:nth-child(2) { width: 170px; margin-left: -80px; margin-top: 50px; }
+  .mem-photo:nth-child(3) { width: 150px; margin-left: -70px; }
+  .stop.final { padding-left: 0; }
+  .stop.final .stop-pin { left: auto; }
 }
 

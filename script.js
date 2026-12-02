@@ -12,6 +12,7 @@ const REASONS = [
   "How patient you are with me",
   "The way you make strangers feel welcome",
   "Your hugs fix everything",
+  "The way you light up a room",
   "How you cheer for the people you love",
   "You're gentle, but strong",
   "The way you look at me",
@@ -20,6 +21,100 @@ const REASONS = [
   "Simply… you being you",
 ];
 const HEART_ICONS = ["💗", "💖", "💕", "💞", "💓", "💝"];
+
+// 🛣️ MEMORY LANE
+// The day you two started. Used for the "days together" counter (YYYY-MM-DD).
+// Set it to "" to hide the counter.
+const START_DATE = "2026-09-01";
+
+// Each stop on memory lane, top to bottom. Change the dates, titles and stories freely.
+//  - photos: one to three pictures from the photos folder. More than one makes a little pile.
+//  - A stop whose photos are all missing is hidden, so you can add stops now
+//    and drop the pictures in later (5.jpg, 6.jpg, ...).
+const MEMORIES = [
+  // ---- before we were "us" (photos 5.jpg – 9.jpg) ----
+  {
+    date: "the first hello",
+    pin: "👋",
+    title: "Where it all started",
+    photos: [{ src: "photos/5.jpg", caption: "the beginning of everything" }],
+    text: "Neither of us knew it yet, but this was the start of my favorite story. I'm so glad you said hi.",
+  },
+  {
+    date: "getting to know you",
+    pin: "💬",
+    title: "Small talk that meant a lot",
+    photos: [{ src: "photos/6.jpg", caption: "'THE COMPLIMENT'" }],
+    text: "Only the two of us know how a 'compliment' went to a much more something about us.",
+  },
+  {
+    date: "our first hangout DOCUMENTED (!!!)",
+    pin: "🍜",
+    title: "The first time we went out with pictures",
+    photos: [{ src: "photos/7.jpg", caption: "trying to act cool (failed)" }],
+    text: "I was so nervous and tried so hard to play it cool. You made it easy right away, like we'd known each other forever.",
+  },
+  {
+    date: "late nights",
+    pin: "🌙",
+    title: "\"alis ka muna riz, bebe time muna\"",
+    photos: [{ src: "photos/8.jpg", caption: "one more minute… (3 hours later)" }],
+    text: "The time only when rizzy knows something about us. And supported us in our late night talks. I love you so much, my libby.",
+  },
+  {
+    date: "almost us",
+    pin: "🦋",
+    title: "The moment you gave our friend a hint, but my stupid ahh didn't get it lolz",
+    photos: [{ src: "photos/9.jpg", caption: "falling for you" }],
+    text: "Every time I saw you, my heart did something stupid. I think everyone could tell except us.",
+  },
+  // ---- the day it became official ----
+  {
+    date: "09 · 01 · 26",
+    pin: "🌱",
+    title: "The day we became us",
+    photos: [{ src: "photos/2.jpg", caption: "officially us 💕" }],
+    text: "Look at us. We had no idea yet how much this was going to mean. Best decision I've ever made.",
+  },
+  {
+    date: "coffee nights",
+    pin: "☕",
+    title: "Coffee under the string lights",
+    photos: [{ src: "photos/1.jpg", caption: "that smile tho" }],
+    text: "Iced drinks, fairy lights and talking about everything and nothing until way too late. You closed your eyes and smiled like this, and I think that's when I knew I was done for.",
+  },
+  {
+    date: "a sunny afternoon",
+    pin: "🌺",
+    title: "Flowers for my flower",
+    photos: [{ src: "photos/4.jpg", caption: "prettier than the flowers" }],
+    text: "You saw the santan by the road and just had to pick one. You get excited over the smallest, sweetest things, and that's one of my favorite things about you.",
+  },
+  {
+    date: "lazy days",
+    pin: "😝",
+    title: "Being dumb together",
+    photos: [{ src: "photos/3.jpg", caption: "we're so weird and I love it" }],
+    text: "No plans, no makeup, no filter, just us being complete goofballs. These are the moments I'd replay forever if I could.",
+  },
+  // ✨ Add more! Drop the pictures in the photos folder and fill this in:
+  {
+    date: "our next memory",
+    pin: "📸",
+    title: "Another favorite day",
+    photos: [
+      { src: "photos/10.jpg", caption: "" },
+      { src: "photos/11.jpg", caption: "" },
+    ],
+    text: "Write a little story about this day here.",
+  },
+  {
+    final: true,
+    pin: "💞",
+    title: "to be continued…",
+    text: "This is only the first few pages. I can't wait to fill this lane with a lifetime more of us. Happy birthday, my love.",
+  },
+];
 
 /* ========================================================= */
 
@@ -39,6 +134,7 @@ function show(id) {
   $("#" + id).classList.add("active");
   window.scrollTo({ top: 0, behavior: "instant" });
   if (id === "scrapbook") observeSpreads();
+  if (id === "memories") { observeStops(); updateLaneFill(); }
 }
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-go]");
@@ -233,6 +329,117 @@ REASONS.forEach((text, i) => {
   });
   grid.appendChild(b);
 });
+
+/* ---------- memory lane ---------- */
+const lane = $("#lane");
+MEMORIES.forEach((m, i) => {
+  const stop = document.createElement("article");
+  stop.className = "stop" + (m.final ? " final" : i % 2 ? " flip" : "");
+
+  const pin = document.createElement("span");
+  pin.className = "stop-pin";
+  pin.textContent = m.pin || "💗";
+  stop.appendChild(pin);
+
+  if (!m.final && m.photos && m.photos.length) {
+    const pile = document.createElement("div");
+    pile.className = "stop-photos";
+    let missing = 0;
+    m.photos.slice(0, 3).forEach((ph, idx, arr) => {
+      const fig = document.createElement("figure");
+      fig.className = "mem-photo";
+      const img = document.createElement("img");
+      img.src = ph.src;
+      img.alt = ph.caption || m.title;
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        fig.remove();
+        if (++missing === arr.length) { stop.remove(); restripeStops(); } // no photos at all → hide the stop
+        updateLaneFill();
+      });
+      fig.appendChild(img);
+      if (ph.caption) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = ph.caption;
+        fig.appendChild(cap);
+      }
+      fig.addEventListener("click", () => openLightbox(ph.src, ph.caption || m.title));
+      pile.appendChild(fig);
+    });
+    stop.appendChild(pile);
+  }
+
+  const card = document.createElement("div");
+  card.className = "stop-card";
+  if (m.date) {
+    const d = document.createElement("span");
+    d.className = "stop-date";
+    d.textContent = m.date;
+    card.appendChild(d);
+  }
+  const h = document.createElement("h2");
+  h.textContent = m.title;
+  const p = document.createElement("p");
+  p.textContent = m.text;
+  card.append(h, p);
+  stop.appendChild(card);
+  lane.appendChild(stop);
+});
+
+// keep stops alternating left / right even when some are hidden
+function restripeStops() {
+  $$(".stop:not(.final)", lane).forEach((s, i) => s.classList.toggle("flip", i % 2 === 1));
+}
+
+// days-together counter
+if (START_DATE) {
+  const start = new Date(START_DATE + "T00:00:00");
+  const days = Math.floor((Date.now() - start) / 86400000);
+  if (days >= 0) {
+    $("#together-count").innerHTML = `<b>${days.toLocaleString()}</b> days of us (and counting) 💕`;
+  }
+}
+
+let stopObserver;
+function observeStops() {
+  if (stopObserver) return;
+  stopObserver = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("visible");
+          stopObserver.unobserve(en.target);
+        }
+      }),
+    { threshold: 0.25 }
+  );
+  $$(".stop").forEach((s) => stopObserver.observe(s));
+}
+
+// the pink line "draws" itself down the lane as you scroll
+function updateLaneFill() {
+  if (!$("#memories").classList.contains("active")) return;
+  const r = lane.getBoundingClientRect();
+  const progress = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+  $("#lane-fill").style.height = progress * 100 + "%";
+}
+addEventListener("scroll", updateLaneFill, { passive: true });
+addEventListener("resize", updateLaneFill);
+
+// tap a photo to see it big
+const lightbox = $("#lightbox");
+function openLightbox(src, caption) {
+  $("#lightbox-img").src = src;
+  $("#lightbox-cap").textContent = caption || "";
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+}
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+}
+lightbox.addEventListener("click", closeLightbox);
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
 /* ---------- letter ---------- */
 $("#letter-date").textContent = new Date().toLocaleDateString(undefined, {
