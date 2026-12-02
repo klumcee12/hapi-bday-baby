@@ -64,9 +64,9 @@ const MEMORIES = [
   {
     date: "almost us",
     pin: "🦋",
-    title: "The moment you gave our friend a hint, but my stupid ahh didn't get it lolz",
-    photos: [{ src: "photos/9.jpg", caption: "falling for you" }],
-    text: "Every time I saw you, my heart did something stupid. I think everyone could tell except us.",
+    title: "the day before us",
+    photos: [{ src: "photos/9.jpg", caption: "the \"hint\"" }],
+    text: "The moment you gave our friend a hint, but my stupid ahh didn't get it lolz",
   },
   // ---- the day it became official ----
   {
@@ -74,7 +74,7 @@ const MEMORIES = [
     pin: "🌱",
     title: "The day we became us",
     photos: [{ src: "photos/2.jpg", caption: "officially us 💕" }],
-    text: "Look at us. We had no idea yet how much this was going to mean. Best decision I've ever made.",
+    text: "I was so clueless about what your gonna say to me. \"Yakee, Ec, Super crunch\" and then you said it. I was so happy and I think I smiled for the rest of the day.",
   },
   {
     date: "coffee nights",
@@ -88,7 +88,7 @@ const MEMORIES = [
     pin: "🌺",
     title: "Flowers for my flower",
     photos: [{ src: "photos/4.jpg", caption: "prettier than the flowers" }],
-    text: "You saw the santan by the road and just had to pick one. You get excited over the smallest, sweetest things, and that's one of my favorite things about you.",
+    text: "You saw the santan and just had to pick one. You get excited over the smallest, sweetest things, and that's one of my favorite things about you.",
   },
   {
     date: "lazy days",
