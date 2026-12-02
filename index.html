@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A little surprise for you 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;1,400&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hearts-bg" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ============ 1. PASSWORD GATE ============ -->
+  <section id="gate" class="screen active">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h1>Something special is waiting…</h1>
+      <p class="hint">Only one person in the world can open this.<br/>Enter the secret code 💭</p>
+      <form id="pw-form" autocomplete="off">
+        <div class="pin-boxes" id="pin-boxes">
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="digit 1" />
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="digit 2" />
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="digit 3" />
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="digit 4" />
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="digit 5" />
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="digit 6" />
+        </div>
+        <button type="submit" class="btn">Unlock 💗</button>
+        <p id="pw-msg" class="pw-msg" role="status"></p>
+      </form>
+      <p class="tiny">psst… it's a date that matters 😉</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. SURPRISE REVEAL ============ -->
+  <section id="surprise" class="screen">
+    <p class="tap-text">You found it! Tap the gift 🎁</p>
+    <button class="gift" id="gift" aria-label="Open your gift">
+      <span class="gift-lid"><span class="bow">🎀</span></span>
+      <span class="gift-box"></span>
+    </button>
+    <div class="reveal" id="reveal">
+      <h1 class="big-title">Happy Birthday, <span class="her-name">My Love</span>! 🎂</h1>
+      <p class="subtitle">I made you a little corner of the internet, just for you.</p>
+      <div class="choices">
+        <button class="btn" data-go="scrapbook">📖 Open our scrapbook</button>
+        <button class="btn btn-alt" data-go="letter">💌 Read my letter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. SCRAPBOOK ============ -->
+  <section id="scrapbook" class="screen">
+    <nav class="topnav">
+      <button data-go="surprise">🏠 Home</button>
+      <button data-go="letter">💌 Letter</button>
+    </nav>
+
+    <header class="page-head">
+      <h1>The Book of <span class="her-name">You</span></h1>
+      <p>A scrapbook of all the little reasons you're the kindest, most wonderful person I know.</p>
+    </header>
+
+    <!--
+      📸 HOW TO ADD PHOTOS:
+      Put pictures in the "photos" folder named 1.jpg, 2.jpg, 3.jpg ... (or change the src below).
+      If a photo is missing, a cute placeholder is shown instead.
+      Edit the captions and notes to make them yours!
+    -->
+    <div class="pages">
+      <article class="spread">
+        <figure class="polaroid tilt-l">
+          <img src="photos/1.jpg" alt="" data-fallback="🌸" />
+          <figcaption>the smile that fixes my worst days</figcaption>
+        </figure>
+        <div class="note paper-yellow">
+          <span class="tape"></span>
+          <h2>You have the kindest heart</h2>
+          <p>You treat everyone — strangers, friends, the waiter, the stray cat — like they matter. Because to you, they do. Watching you be kind makes me want to be a better person.</p>
+        </div>
+      </article>
+
+      <article class="spread reverse">
+        <figure class="polaroid tilt-r">
+          <img src="photos/2.jpg" alt="" data-fallback="☀️" />
+          <figcaption>my favorite day with you</figcaption>
+        </figure>
+        <div class="note paper-pink">
+          <span class="tape"></span>
+          <h2>You always show up</h2>
+          <p>When I'm stressed, tired, or not myself, you're there — without me even asking. You notice the little things, and you never make me feel like a burden.</p>
+        </div>
+      </article>
+
+      <article class="spread">
+        <figure class="polaroid tilt-l">
+          <img src="photos/3.jpg" alt="" data-fallback="🌙" />
+          <figcaption>us being silly (as usual)</figcaption>
+        </figure>
+        <div class="note paper-blue">
+          <span class="tape"></span>
+          <h2>You make everything fun</h2>
+          <p>Grocery runs, long drives, doing absolutely nothing — somehow it all turns into a memory when I'm with you. Your laugh is my favorite sound.</p>
+        </div>
+      </article>
+
+      <article class="spread reverse">
+        <figure class="polaroid tilt-r">
+          <img src="photos/4.jpg" alt="" data-fallback="🌷" />
+          <figcaption>proud of you, always</figcaption>
+        </figure>
+        <div class="note paper-green">
+          <span class="tape"></span>
+          <h2>You're stronger than you know</h2>
+          <p>You keep going even when things are hard, and you still find room to care for everyone around you. I admire you more than I say out loud.</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="reasons">
+      <h2>Little things I love about you 💕</h2>
+      <p class="reasons-hint">tap a heart</p>
+      <div class="reason-grid" id="reason-grid"></div>
+    </section>
+
+    <div class="page-end">
+      <button class="btn" data-go="letter">Next: a letter for you 💌</button>
+    </div>
+  </section>
+
+  <!-- ============ 4. THANK YOU LETTER ============ -->
+  <section id="letter" class="screen">
+    <nav class="topnav">
+      <button data-go="surprise">🏠 Home</button>
+      <button data-go="scrapbook">📖 Scrapbook</button>
+    </nav>
+
+    <div class="envelope-wrap" id="envelope-wrap">
+      <p class="tap-text">There's a letter for you…</p>
+      <button class="envelope" id="envelope" aria-label="Open the letter">
+        <span class="env-back"></span>
+        <span class="env-letter"><span>for libby</span></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">♥</span>
+      </button>
+      <p class="tiny">tap to open</p>
+    </div>
+
+    <!-- ✍️ Edit the letter below to make it personal -->
+    <article class="letter-paper" id="letter-paper">
+      <p class="letter-date" id="letter-date"></p>
+      <p class="greeting">Hi Libby,</p>
+
+      <p>Happy birthday!! Okay, I've restarted this like five times already, so I'm just going to say it.</p>
+
+      <p class="big-thanks">Thank you.</p>
+
+      <p>For real. Thank you for always asking if I've eaten even though you already know the answer is no. Thank you for listening to me ramble about stuff you probably don't even care about, and then still asking me questions about it after.</p>
+
+      <p>You're honestly one of the kindest people I know, and the funny thing is you don't even notice you're doing it. You're just nice to everyone, all the time. It's kind of unfair how good of a person you are.</p>
+
+      <p>Thank you for staying on my bad days too. The grumpy ones, the quiet ones, the ones where I'm a lot. You never made me feel bad about it. You just stayed.</p>
+
+      <p>And thank you for all the dumb little moments. Laughing at nothing, the "quick" calls that end up being three hours, all of it. Those are genuinely my favorite parts of my life right now.</p>
+
+      <p>I really hope this year is good to you. You deserve way more than I can fit on one page.</p>
+
+      <p>I love you. A lot. Like, an embarrassing amount.</p>
+
+      <p class="signoff">Always yours,<br/><span class="signature">me</span></p>
+    </article>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
