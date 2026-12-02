@@ -116,9 +116,15 @@ const MEMORIES = [
   },
 ];
 
+// 🎵 OUR SONG: the Spotify track (the part of the link after /track/ and before the ?)
+const SPOTIFY_TRACK = "59PCn7ObERln3cPl84CGx6";
+
+// 🍎 iPhone-style emoji on every device (set to false to use the device's own emoji)
+const APPLE_EMOJI = true;
+
 /* ========================================================= */
 
-const $ = (s, el = document) => el.querySelector(s);
+const $ =(s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 // Fill in her name everywhere (except greeting placeholders that say "You"/"love")
@@ -191,6 +197,7 @@ $("#pw-form").addEventListener("submit", (e) => {
   const card = $(".lock-card");
   if (code === PASSWORD) {
     unlocked = true;
+    startMusic();
     $(".lock-icon").textContent = "🔓";
     $(".lock-icon").style.transform = "scale(1.3)";
     $("#pw-msg").textContent = "Welcome, birthday girl 💖";
@@ -489,3 +496,111 @@ $("#envelope").addEventListener("click", () => {
     dropPetals(40, t);
   }, 2300);
 });
+
+/* ---------- our song (Spotify player) ---------- */
+let spotify; // set once the Spotify player is ready
+const spotifyApi = document.createElement("script");
+
+window.onSpotifyIframeApiReady = (api) => {
+  api.createController(
+    $("#spotify-embed"),
+    { uri: "spotify:track:" + SPOTIFY_TRACK, width: "100%", height: 80 },
+    (controller) => {
+      controller.addListener("ready", () => {
+        spotify = controller;
+        if (unlocked) spotify.play();
+      });
+    }
+  );
+};
+// Spotify's script couldn't load: use the plain player instead
+spotifyApi.onerror = () => {
+  const f = document.createElement("iframe");
+  f.src = "https://open.spotify.com/embed/track/" + SPOTIFY_TRACK;
+  f.title = "Our song on Spotify";
+  f.width = "100%";
+  f.height = 80;
+  f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  $("#spotify-embed").replaceWith(f);
+};
+spotifyApi.src = "https://open.spotify.com/embed/iframe-api/v1";
+document.body.appendChild(spotifyApi);
+
+// called when she unlocks the page. If the browser blocks autoplay, she just taps play.
+function startMusic() {
+  document.body.classList.add("has-player");
+  if (spotify) spotify.play();
+}
+
+/* ---------- iPhone-style emoji ---------- */
+// Swaps every emoji on the page for Apple's emoji pictures, so it looks the same
+// on Android / Windows as on an iPhone. If a picture can't load, the normal emoji stays.
+const EMOJI_CDN = "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/";
+const EMOJI_RE = /\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier}|‍\p{Extended_Pictographic}️?)*/gu;
+const EMOJI_SKIP = "script, style, textarea, input, title, .env-seal, .no-emoji";
+
+function emojiCode(e, keepFE0F) {
+  return [...e]
+    .map((c) => c.codePointAt(0).toString(16))
+    .filter((h) => keepFE0F || h !== "fe0f")
+    .join("-");
+}
+
+const failedEmoji = new Set(); // couldn't load: leave these as normal emoji
+
+function makeEmojiImg(e) {
+  const img = document.createElement("img");
+  img.className = "emoji";
+  img.alt = e;
+  img.draggable = false;
+  img.decoding = "async";
+  const withFE0F = emojiCode(e, true);
+  const without = emojiCode(e, false);
+  img.src = EMOJI_CDN + withFE0F + ".png";
+  img.addEventListener("error", function retry() {
+    if (withFE0F !== without && img.src.endsWith(withFE0F + ".png")) {
+      img.src = EMOJI_CDN + without + ".png"; // some files are named without the FE0F
+    } else {
+      img.removeEventListener("error", retry);
+      failedEmoji.add(e);
+      img.replaceWith(document.createTextNode(e)); // give up → normal emoji
+    }
+  });
+  return img;
+}
+
+function emojify(root) {
+  if (root.nodeType === 3) {
+    const t = root.nodeValue;
+    EMOJI_RE.lastIndex = 0;
+    if (!EMOJI_RE.test(t) || !root.parentNode || root.parentNode.closest?.(EMOJI_SKIP)) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    t.replace(EMOJI_RE, (m, i) => {
+      if (failedEmoji.has(m)) return;
+      if (i > last) frag.appendChild(document.createTextNode(t.slice(last, i)));
+      frag.appendChild(makeEmojiImg(m));
+      last = i + m.length;
+    });
+    if (!frag.childNodes.length) return; // nothing to swap
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    root.replaceWith(frag);
+    return;
+  }
+  if (root.nodeType !== 1 || root.matches(EMOJI_SKIP)) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(emojify);
+}
+
+if (APPLE_EMOJI) {
+  emojify(document.body);
+  // also catch everything added later (floating hearts, messages, memory lane…)
+  new MutationObserver((muts) =>
+    muts.forEach((m) => {
+      if (m.type === "characterData") emojify(m.target);
+      else m.addedNodes.forEach(emojify);
+    })
+  ).observe(document.body, { childList: true, subtree: true, characterData: true });
+}

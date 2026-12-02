@@ -555,6 +555,33 @@ body {
 .lightbox img { display: block; max-width: 88vw; max-height: 78vh; }
 .lightbox figcaption { font-family: "Caveat", cursive; font-size: 1.6rem; text-align: center; margin-top: 0.6rem; }
 
+
+/* ---------- iPhone-style emoji ---------- */
+img.emoji {
+  display: inline-block;
+  width: 1.1em; height: 1.1em;
+  vertical-align: -0.2em;
+  margin: 0 0.04em;
+  pointer-events: none;
+  user-select: none;
+}
+.reason-front img.emoji, .lock-icon img.emoji, .bow img.emoji,
+.stop-pin img.emoji, .polaroid .ph img.emoji { width: 1em; height: 1em; vertical-align: middle; margin: 0; }
+
+/* ---------- Spotify player ---------- */
+.player {
+  position: fixed; left: 50%; bottom: 0.8rem; z-index: 45;
+  width: min(420px, calc(100vw - 1.6rem)); height: 80px;
+  transform: translateX(-50%);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 10px 28px rgba(120, 40, 80, 0.3);
+  visibility: hidden; opacity: 0;
+  transition: opacity 0.8s;
+}
+.player iframe { display: block; border: 0; width: 100%; height: 80px; }
+.has-player .player { visibility: visible; opacity: 1; }
+.has-player .screen { padding-bottom: 8rem; }
+
 /* ---------- mobile ---------- */
 @media (max-width: 720px) {
   .spread, .spread.reverse { flex-direction: column; gap: 1.8rem; }
