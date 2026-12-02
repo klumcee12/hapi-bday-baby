@@ -77,11 +77,25 @@ const MEMORIES = [
     text: "I was so clueless about what your gonna say to me. \"Yakee, Ec, Super crunch\" and then you said it. I was so happy and I think I smiled for the rest of the day.",
   },
   {
+    date: "10 · 01 · 26",
+    pin: "🌱",
+    title: "our first official \"us day\"",
+    photos: [{ src: "photos/10.jpg", caption: "1st" }],
+    text: "Our first month together, and I was still smiling from the day before. I can't believe how lucky I am to have you.",
+  },
+  {
     date: "coffee nights",
     pin: "☕",
     title: "Coffee under the string lights",
     photos: [{ src: "photos/1.jpg", caption: "that smile tho" }],
     text: "Iced drinks, fairy lights and talking about everything and nothing until way too late. You closed your eyes and smiled like this, and I think that's when I knew I was done for.",
+  },
+  {
+    date: "11 · 01 · 26",
+    pin: "💓",
+    title: "2nd month together",
+    photos: [{ src: "photos/11.jpg", caption: "2nd month" }],
+    text: "Two months of being together, and I'm still amazed by how much I love you.",
   },
   {
     date: "a sunny afternoon",
@@ -101,12 +115,22 @@ const MEMORIES = [
   {
     date: "our next memory",
     pin: "📸",
-    title: "Another favorite day",
+    title: "photobooths and silly faces",
     photos: [
-      { src: "photos/10.jpg", caption: "" },
-      { src: "photos/11.jpg", caption: "" },
+      { src: "photos/12.jpg", caption: "first photobooth" },
+      { src: "photos/13.jpg", caption: "second photobooth" },
+      { src: "photos/14.jpg", caption: "third photobooth" },
     ],
-    text: "Write a little story about this day here.",
+  },
+  {
+    date: "more photobooths",
+    pin: "📸",
+    title: "photobooths and silly faces (part 2)",
+    photos: [
+      { src: "photos/15.jpg", caption: "fourth photobooth" },
+      { src: "photos/16.jpg", caption: "fifth photobooth" },
+      { src: "photos/17.jpg", caption: "sixth photobooth" },
+    ],
   },
   {
     final: true,
